@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Daily Tools — Currency, Weather & Dictionary | Turtlelime</title>
+<meta name="description" content="Free currency converter, weather checker and English dictionary. No sign-up. Free tools by Turtlelime — Branding & Web Development.">
+<link rel="icon" href="assets/turtlelime-logo.jpg">
+<style>
+  :root{--cream:#FFF8DC;--lime:#84CC16;--lime-light:#A3E635;--lime-pale:#ECFCCB;--dark:#14532D;--ink:#111827;--muted:#4B5563;--card:#FFFFFF}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;position:relative;overflow-x:hidden}
+  .blob{position:fixed;border-radius:50%;background:var(--lime-light);opacity:.35;z-index:0;pointer-events:none}
+  .blob.a{width:340px;height:340px;top:-140px;right:-120px}
+  .blob.b{width:260px;height:260px;bottom:-110px;left:-100px}
+  .wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:20px 16px 40px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{width:56px;height:56px;object-fit:cover;border-radius:14px;background:#fff}
+  .wordmark{font-size:28px;font-weight:800;letter-spacing:-.5px;line-height:1}
+  .wordmark .lime{color:var(--lime)}
+  .tagline{font-size:11px;letter-spacing:2.5px;font-weight:700;color:var(--dark);margin-top:4px}
+  .pill{background:var(--dark);color:#fff;font-weight:700;font-size:12px;letter-spacing:1.5px;padding:8px 16px;border-radius:999px}
+  h1{font-size:clamp(34px,6vw,56px);line-height:1.05;margin:34px 0 10px;letter-spacing:-1px}
+  h1 .lime{color:var(--lime)}
+  .sub{color:var(--muted);font-size:17px;max-width:640px;margin:0 0 26px}
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .tab{border:2px solid var(--lime);background:#fff;color:var(--dark);border-radius:999px;padding:12px 22px;font-size:15px;font-weight:700;cursor:pointer}
+  .tab.sel{background:var(--lime);color:#fff}
+  .card{background:var(--card);border:2px solid var(--lime);border-radius:22px;padding:22px;box-shadow:0 12px 32px rgba(20,83,45,.10)}
+  .panel{display:none}
+  .panel.sel{display:block}
+  .panel h2{margin:0 0 6px;font-size:24px}
+  .panel p{color:var(--muted);margin:0 0 18px;font-size:15px}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+  label{font-size:13px;font-weight:700;color:var(--dark);display:block;margin-bottom:6px;letter-spacing:.5px}
+  input,select{border:2px solid #D9F99D;border-radius:14px;padding:13px 14px;font-size:16px;background:#fff;color:var(--ink);min-width:0}
+  input:focus,select:focus{outline:2px solid var(--lime)}
+  .grow{flex:1 1 160px}
+  .grow input,.grow select{width:100%}
+  button{border:0;border-radius:999px;padding:14px 28px;font-size:16px;font-weight:700;cursor:pointer}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .primary{background:var(--lime);color:#fff}
+  .primary:hover:not(:disabled){background:#65A30D}
+  .ghost{background:#fff;border:2px solid var(--lime);color:var(--dark);padding:12px 18px}
+  .result{margin-top:20px;background:var(--lime-pale);border-radius:16px;padding:18px;display:none}
+  .result.show{display:block}
+  .big{font-size:clamp(26px,5vw,38px);font-weight:800;color:var(--dark);line-height:1.15}
+  .note{color:var(--muted);font-size:14px;margin-top:6px;line-height:1.6}
+  .status{margin-top:14px;font-size:15px;color:var(--dark);font-weight:600;min-height:22px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:14px}
+  .stat{background:#fff;border-radius:14px;padding:14px;text-align:center}
+  .stat b{display:block;font-size:20px;color:var(--dark)}
+  .stat span{font-size:12.5px;color:var(--muted)}
+  .meaning{margin-top:14px}
+  .meaning h3{margin:14px 0 6px;color:var(--dark);font-size:16px;text-transform:capitalize}
+  .meaning li{margin-bottom:8px;line-height:1.55}
+  .meaning .ex{color:var(--muted);font-style:italic}
+  .features{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .features span{background:#fff;border:1.5px solid var(--lime);color:var(--dark);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
+  footer{margin-top:34px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.7}
+  footer .services{font-weight:600;color:var(--dark)}
+  footer a{color:var(--dark)}
+  .sitepill{display:inline-block;background:var(--dark);color:#fff!important;text-decoration:none;font-weight:700;padding:7px 18px;border-radius:999px;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="blob a"></div><div class="blob b"></div>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img src="assets/turtlelime-logo.jpg" alt="Turtlelime logo">
+      <div>
+        <div class="wordmark">turtle<span class="lime">lime</span></div>
+        <div class="tagline">BRANDING &amp; WEB DEVELOPMENT</div>
+      </div>
+    </div>
+    <div class="pill">FREE TOOLS</div>
+  </header>
+
+  <h1>Daily Tools<br><span class="lime">Free &amp; Simple</span></h1>
+  <p class="sub">Currency converter, weather checker and English dictionary — three handy tools in one place. No sign-up, no payment.</p>
+
+  <div class="tabs" role="tablist">
+    <button class="tab sel" data-panel="currency">💱 Currency</button>
+    <button class="tab" data-panel="weather">🌤️ Weather</button>
+    <button class="tab" data-panel="dictionary">📖 Dictionary</button>
+  </div>
+
+  <div class="card">
+    <!-- Currency -->
+    <section class="panel sel" id="panel-currency">
+      <h2>Currency Converter</h2>
+      <p>Live exchange rates from the European Central Bank (updated daily).</p>
+      <div class="row">
+        <div class="grow"><label for="amount">AMOUNT</label><input id="amount" type="number" min="0" step="any" value="100"></div>
+        <div class="grow"><label for="fromCur">FROM</label><select id="fromCur"></select></div>
+        <button class="ghost" id="swapBtn" type="button" title="Swap currencies">⇄ Swap</button>
+        <div class="grow"><label for="toCur">TO</label><select id="toCur"></select></div>
+        <button class="primary" id="convertBtn" type="button">Convert</button>
+      </div>
+      <div class="status" id="curStatus"></div>
+      <div class="result" id="curResult"><div class="big" id="curBig"></div><div class="note" id="curNote"></div></div>
+    </section>
+
+    <!-- Weather -->
+    <section class="panel" id="panel-weather">
+      <h2>Weather Checker</h2>
+      <p>Type any city name and see today's weather.</p>
+      <div class="row">
+        <div class="grow"><label for="city">CITY</label><input id="city" type="text" placeholder="e.g. Anand, Mumbai, London" value="Anand"></div>
+        <button class="primary" id="weatherBtn" type="button">Check Weather</button>
+      </div>
+      <div class="status" id="wxStatus"></div>
+      <div class="result" id="wxResult">
+        <div class="big" id="wxBig"></div>
+        <div class="note" id="wxNote"></div>
+        <div class="grid" id="wxGrid"></div>
+      </div>
+    </section>
+
+    <!-- Dictionary -->
+    <section class="panel" id="panel-dictionary">
+      <h2>English Dictionary</h2>
+      <p>Find the meaning of any English word, with examples.</p>
+      <div class="row">
+        <div class="grow"><label for="word">WORD</label><input id="word" type="text" placeholder="e.g. brand, logo, happy" value="brand"></div>
+        <button class="primary" id="dictBtn" type="button">Find Meaning</button>
+      </div>
+      <div class="status" id="dictStatus"></div>
+      <div class="result" id="dictResult"><div class="big" id="dictBig"></div><div class="note" id="dictNote"></div><div class="meaning" id="dictMeaning"></div></div>
+    </section>
+  </div>
+
+  <div class="features">
+    <span>100% free</span><span>No sign-up</span><span>Live rates</span><span>Any city</span><span>Word meanings</span>
+  </div>
+
+  <footer>
+    <div class="services">Branding &amp; Brand Identity | Web Development | UI/UX Design | Digital Strategy</div>
+    <div>Where Turtle Meets Lime · Made with 💚 by Turtlelime</div>
+    <a class="sitepill" href="https://www.turtlelime.com" target="_blank" rel="noopener">www.turtlelime.com</a>
+    <div style="margin-top:14px;font-size:12px">
+      Data: <a href="https://frankfurter.dev" target="_blank" rel="noopener">Frankfurter</a> (ECB rates) ·
+      <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> (weather, CC BY 4.0) ·
+      <a href="https://dictionaryapi.dev" target="_blank" rel="noopener">Free Dictionary API</a>.
+      See <a href="NOTICE.txt">NOTICE</a> for attributions.
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+
+  // Tabs
+  document.querySelectorAll(".tab").forEach(function(tab){
+    tab.addEventListener("click", function(){
+      document.querySelectorAll(".tab").forEach(function(t){ t.classList.remove("sel"); });
+      document.querySelectorAll(".panel").forEach(function(p){ p.classList.remove("sel"); });
+      tab.classList.add("sel");
+      $("panel-" + tab.dataset.panel).classList.add("sel");
+    });
+  });
+
+  // ---------- Currency (Frankfurter, ECB rates, no key) ----------
+  var CURRENCIES = ["INR","USD","EUR","GBP","AUD","BGN","BRL","CAD","CHF","CNY","CZK","DKK","HKD","HUF","IDR","ILS","ISK","JPY","KRW","MXN","MYR","NOK","NZD","PHP","PLN","RON","SEK","SGD","THB","TRY","ZAR"];
+  function fillCurrencies(sel, value){
+    CURRENCIES.forEach(function(c){
+      var o = document.createElement("option"); o.value = c; o.textContent = c;
+      if (c === value) o.selected = true;
+      sel.appendChild(o);
+    });
+  }
+  fillCurrencies($("fromCur"), "USD");
+  fillCurrencies($("toCur"), "INR");
+
+  $("swapBtn").addEventListener("click", function(){
+    var a = $("fromCur").value; $("fromCur").value = $("toCur").value; $("toCur").value = a;
+  });
+
+  async function convert(){
+    var amount = parseFloat($("amount").value);
+    var from = $("fromCur").value, to = $("toCur").value;
+    var status = $("curStatus"), result = $("curResult");
+    if (!isFinite(amount) || amount < 0){ status.textContent = "Please enter a valid amount."; return; }
+    if (from === to){
+      $("curBig").textContent = amount.toLocaleString() + " " + from + " = " + amount.toLocaleString() + " " + to;
+      $("curNote").textContent = "Same currency — no conversion needed.";
+      result.classList.add("show"); status.textContent = ""; return;
+    }
+    status.textContent = "Getting live rate…";
+    try {
+      var res = await fetch("https://api.frankfurter.dev/v1/latest?amount=" + encodeURIComponent(amount) +
+        "&from=" + encodeURIComponent(from) + "&to=" + encodeURIComponent(to));
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      var data = await res.json();
+      var converted = data.rates[to];
+      var rate = converted / amount;
+      $("curBig").textContent = amount.toLocaleString() + " " + from + " = " +
+        converted.toLocaleString(undefined,{maximumFractionDigits:2}) + " " + to;
+      $("curNote").textContent = "1 " + from + " = " + rate.toLocaleString(undefined,{maximumFractionDigits:4}) + " " + to +
+        " · Rate date: " + data.date + " (European Central Bank, via Frankfurter). Rates are for reference, not bank rates.";
+      result.classList.add("show"); status.textContent = "";
+    } catch (e) {
+      status.textContent = "Could not get the rate. Check your internet and try again.";
+    }
+  }
+  $("convertBtn").addEventListener("click", convert);
+  $("amount").addEventListener("keydown", function(e){ if (e.key === "Enter") convert(); });
+
+  // ---------- Weather (Open-Meteo geocoding + forecast, no key) ----------
+  var WX = {0:"Clear sky ☀️",1:"Mainly clear 🌤️",2:"Partly cloudy ⛅",3:"Overcast ☁️",45:"Fog 🌫️",48:"Fog 🌫️",
+    51:"Light drizzle 🌦️",53:"Drizzle 🌦️",55:"Drizzle 🌦️",56:"Freezing drizzle 🌦️",57:"Freezing drizzle 🌦️",
+    61:"Light rain 🌧️",63:"Rain 🌧️",65:"Heavy rain 🌧️",66:"Freezing rain 🌧️",67:"Freezing rain 🌧️",
+    71:"Light snow 🌨️",73:"Snow 🌨️",75:"Heavy snow 🌨️",77:"Snow grains 🌨️",
+    80:"Light showers 🌦️",81:"Showers 🌧️",82:"Heavy showers 🌧️",85:"Snow showers 🌨️",86:"Snow showers 🌨️",
+    95:"Thunderstorm ⛈️",96:"Thunderstorm with hail ⛈️",99:"Thunderstorm with hail ⛈️"};
+
+  async function weather(){
+    var city = $("city").value.trim();
+    var status = $("wxStatus"), result = $("wxResult");
+    if (!city){ status.textContent = "Please type a city name."; return; }
+    status.textContent = "Finding " + city + "…";
+    try {
+      var g = await fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(city) + "&count=1&language=en&format=json");
+      if (!g.ok) throw new Error("HTTP " + g.status);
+      var gd = await g.json();
+      if (!gd.results || !gd.results.length){ status.textContent = "City not found. Check the spelling and try again."; result.classList.remove("show"); return; }
+      var place = gd.results[0];
+      status.textContent = "Getting weather for " + place.name + "…";
+      var url = "https://api.open-meteo.com/v1/forecast?latitude=" + place.latitude + "&longitude=" + place.longitude +
+        "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m" +
+        "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1";
+      var w = await fetch(url);
+      if (!w.ok) throw new Error("HTTP " + w.status);
+      var wd = await w.json();
+      var c = wd.current, d = wd.daily;
+      $("wxBig").textContent = place.name + ": " + Math.round(c.temperature_2m) + "°C";
+      $("wxNote").textContent = (WX[c.weather_code] || "Weather") + " · " +
+        [place.admin1, place.country].filter(Boolean).join(", ") + " · Local time " + c.time.replace("T"," ");
+      var rain = (d.precipitation_probability_max && d.precipitation_probability_max[0] != null) ? d.precipitation_probability_max[0] + "%" : "—";
+      $("wxGrid").innerHTML =
+        '<div class="stat"><b>' + Math.round(c.apparent_temperature) + '°C</b><span>Feels like</span></div>' +
+        '<div class="stat"><b>' + Math.round(d.temperature_2m_max[0]) + '° / ' + Math.round(d.temperature_2m_min[0]) + '°</b><span>Today high / low</span></div>' +
+        '<div class="stat"><b>' + c.relative_humidity_2m + '%</b><span>Humidity</span></div>' +
+        '<div class="stat"><b>' + Math.round(c.wind_speed_10m) + ' km/h</b><span>Wind</span></div>' +
+        '<div class="stat"><b>' + rain + '</b><span>Rain chance</span></div>';
+      result.classList.add("show"); status.textContent = "";
+    } catch (e) {
+      status.textContent = "Could not get the weather. Check your internet and try again.";
+    }
+  }
+  $("weatherBtn").addEventListener("click", weather);
+  $("city").addEventListener("keydown", function(e){ if (e.key === "Enter") weather(); });
+
+  // ---------- Dictionary (dictionaryapi.dev, no key) ----------
+  async function dictionary(){
+    var word = $("word").value.trim().toLowerCase();
+    var status = $("dictStatus"), result = $("dictResult");
+    if (!word){ status.textContent = "Please type a word."; return; }
+    status.textContent = "Finding meaning…";
+    try {
+      var res = await fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(word));
+      if (res.status === 404){ status.textContent = "No meaning found for “" + word + "”. Check the spelling."; result.classList.remove("show"); return; }
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      var data = await res.json();
+      var entry = data[0];
+      $("dictBig").textContent = entry.word;
+      var phonetic = entry.phonetic || (entry.phonetics && entry.phonetics.filter(function(p){return p.text;})[0] || {}).text || "";
+      $("dictNote").textContent = phonetic;
+      var html = "";
+      (entry.meanings || []).slice(0, 3).forEach(function(m){
+        html += "<h3>" + esc(m.partOfSpeech) + "</h3><ul>";
+        (m.definitions || []).slice(0, 3).forEach(function(def){
+          html += "<li>" + esc(def.definition);
+          if (def.example) html += '<br><span class="ex">“' + esc(def.example) + '”</span>';
+          html += "</li>";
+        });
+        html += "</ul>";
+        if (m.synonyms && m.synonyms.length) html += '<div class="note">Similar words: ' + esc(m.synonyms.slice(0,6).join(", ")) + "</div>";
+      });
+      $("dictMeaning").innerHTML = html;
+      result.classList.add("show"); status.textContent = "";
+    } catch (e) {
+      status.textContent = "Could not get the meaning. Check your internet and try again.";
+    }
+  }
+  $("dictBtn").addEventListener("click", dictionary);
+  $("word").addEventListener("keydown", function(e){ if (e.key === "Enter") dictionary(); });
+})();
+</script>
+</body>
+</html>

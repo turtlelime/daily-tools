@@ -1,0 +1,14 @@
+Turtlelime Daily Tools — attributions
+====================================
+
+Currency rates: Frankfurter (https://frankfurter.dev), serving European Central Bank
+reference exchange rates. Free to use; rates are reference rates, not transaction rates.
+
+Weather data: Open-Meteo (https://open-meteo.com), licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). Free API use is for non-commercial
+purposes under Open-Meteo's terms; attribution is given in the page footer and here.
+
+Dictionary data: Free Dictionary API (https://dictionaryapi.dev), which serves
+Wiktionary-derived definitions. Free to use with attribution as given here.
+
+Turtlelime name, logo and page design belong to Turtlelime.
